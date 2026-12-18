@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Szabadulószoba</title>
+<style>
+:root{--ink:#33261a;--red:#d40d1c;--ok:#4f7a1f}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:linear-gradient(#3f7fb8,#72a5d2 45%,#2c2a22 92%);color:var(--ink);font-family:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-40px;background:url(bg.jpg) center/cover;filter:blur(22px) brightness(.8);z-index:-1}
+main{position:relative;width:min(100vw,68.1svh);min-width:min(100vw,375px);aspect-ratio:1000/1468;background:url(bg.jpg) center/100% 100%;box-shadow:0 0 60px #0008;container-type:inline-size}
+.row{position:absolute;top:25.2%;left:2%;right:2%;display:grid;grid-template-columns:repeat(4,1fr);gap:2%}
+.tab,.slab{background:linear-gradient(160deg,#f0dfc0,#d4b98d 55%,#b99a6c);border-radius:3px;box-shadow:inset 1px 1px 0 #fff6e0,inset -2px -2px 3px #7d6240aa,0 4px 9px #000a}
+.tab{display:flex;flex-direction:column;align-items:center;gap:1.3cqw;padding:1.5cqw 1.1cqw 1.1cqw;cursor:text}
+.sym{width:7.4cqw;fill:#3d2c1c;filter:drop-shadow(1px 1px 0 #fff3d6)}
+input{width:100%;height:max(40px,7.6cqw);text-align:center;font:700 clamp(16px,4cqw,25px)/1 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fbf3e1;border:2px solid #7d6240;border-radius:2px;padding:0;box-shadow:inset 1px 2px 4px #5a432688;outline-offset:2px}
+input:focus{outline:2px solid #fff}
+input.bad{border-color:var(--red);box-shadow:0 0 0 3px var(--red);background:#fff1ee;animation:shake .35s}
+input.good{border-color:var(--ok);background:#eef5da}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mid{position:absolute;left:0;right:0;bottom:4.5%;display:flex;flex-direction:column;align-items:center}
+button{font:inherit;font-weight:700;font-size:clamp(19px,4.6cqw,28px);color:var(--ink);border:0;padding:.6em 1.3em;cursor:pointer;text-shadow:1px 1px 0 #fff3d6}
+button:hover{filter:brightness(1.07)}button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{opacity:.7}
+#msg{min-height:1.4em;margin:8px 0 0;color:#fff;font-size:clamp(16px,3.4cqw,20px);text-shadow:0 1px 4px #000}
+#code{font-weight:700;font-size:17cqw;line-height:1;letter-spacing:.14em;padding:.12em .1em .12em .24em;color:#3d2c1c;text-shadow:1px 2px 0 #fff3d6;animation:up .7s ease-out}
+@keyframes up{from{transform:translateY(60%);opacity:0}}
+.won .mid button,.won #msg{display:none}
+small{position:absolute;left:0;right:0;bottom:2px;text-align:center;font:10px/1.2 system-ui,sans-serif;color:#fffc}small a{color:inherit}
+@media(max-aspect-ratio:1000/1468){body{background:linear-gradient(#4f8cc0,#70a4d1 calc(100svh - 146.8vw))}body::before{display:none}main{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<main><form id="f" class="row"><label class="tab"><svg class="sym" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 4 62 37 97 38 69 59 79 93 50 73 21 93 31 59 3 38 38 37Z"/></svg><input inputmode="numeric" autocomplete="off" maxlength="9" aria-label="csillag"></label><label class="tab"><svg class="sym" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 94 88H6Z"/></svg><input inputmode="numeric" autocomplete="off" maxlength="9" aria-label="háromszög"></label><label class="tab"><svg class="sym" viewBox="0 0 100 100" aria-hidden="true"><path d="M12 12H88V88H12Z"/></svg><input inputmode="numeric" autocomplete="off" maxlength="9" aria-label="négyzet"></label><label class="tab"><svg class="sym" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42"/></svg><input inputmode="numeric" autocomplete="off" maxlength="9" aria-label="kör"></label></form>
+<div class="mid"><button class="slab" form="f">Ellenőrzés</button><div id="code" class="slab" hidden></div><p id="msg" role="status"></p></div>
+<small>Fotók: <a href="https://commons.wikimedia.org/wiki/File:044_Tempio_della_Concordia.jpg">L. Tronati</a>, <a href="https://commons.wikimedia.org/wiki/File:Gr97Kythira01.jpg">Ziegler175</a>, montázs, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA</a></small></main>
+<script>
+const H=['0f78b632176a107b4d7f98bdbe058215294a9f952c5547a74ee75b9a22c90ace', 'd43c47a0ca9015b8f02e979dc3d8b9d3e81363ea104e24ddd74e1b3d51f07f30', '244de35b7764ee91d948e5fa9c37039c73dbbd867e2f64213cab75ea4bb3c882', '1f93084675a6bbd4759d5775dd884b60c6a5d41ee50f5c6c820a90f74d06aad7'],C="e1830d",S="kecske-olympos",N=150000;
+const I=[...document.querySelectorAll('input')],msg=document.getElementById('msg'),btn=document.querySelector('button'),e=new TextEncoder();
+async function kd(s,t){const k=await crypto.subtle.importKey('raw',e.encode(s),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode(S+t),iterations:N},k,256))}
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+I.forEach(i=>i.addEventListener('input',()=>{i.classList.remove('bad','good');msg.textContent=''}));
+document.getElementById('f').addEventListener('submit',async ev=>{ev.preventDefault();btn.disabled=true;
+ const v=I.map(i=>i.value.replace(/\D/g,''));let bad=0,empty=0;
+ const r=await Promise.all(v.map(async(x,k)=>x?hex(await kd(x,k))===H[k]:null));
+ r.forEach((ok,k)=>{I[k].classList.toggle('good',ok===true);I[k].classList.toggle('bad',ok===false);I[k].setAttribute('aria-invalid',ok===false);if(ok===false)bad++;if(ok===null)empty++});
+ btn.disabled=false;
+ if(bad)msg.textContent='A piros nem jó.';else if(empty)msg.textContent='Még hiányzik '+empty+'.';
+ else{const k=await kd(v.join('|'),'kod'),c=document.getElementById('code');c.textContent=String.fromCharCode(...C.match(/../g).map((h,i)=>parseInt(h,16)^k[i]));c.hidden=false;I.forEach(i=>i.readOnly=true);document.body.classList.add('won')}
+});
+</script></body></html>
